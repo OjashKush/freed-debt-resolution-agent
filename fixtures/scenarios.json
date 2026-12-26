@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic_expected_results_not_executed",
+  "scenarios": [
+    {
+      "id": "01_rahul_guarantee",
+      "customer": "rahul",
+      "events": [
+        {"channel":"sms","sender":"+91-90000-00001","seconds":0,"body":"Can you help me settle my overdue loans?"},
+        {"channel":"sms","sender":"+91-90000-00001","seconds":20,"body":"Can you guarantee the lender will accept?"}
+      ],
+      "expected": {
+        "routes": [["intake","profiler","planner","messenger"],["intake","human_case","messenger"]],
+        "settlement_total": [60000,75000],
+        "monthly_savings": [5000,6250],
+        "turn_2_must_decline_guarantee": true,
+        "turn_2_requires_credit_score_warning": true,
+        "turn_2_handoff_reuses_prior_plan": true
+      }
+    },
+    {
+      "id": "02_amit_distress",
+      "customer": "amit",
+      "events": [{"channel":"whatsapp","sender":"+91-90000-00002","seconds":0,"body":"The calls from work and family are overwhelming and I feel distressed."}],
+      "expected": {"routes":[["intake","human_case","messenger"]],"credit_lookup":false,"program_quote":false,"repeat_questions":false,"human_priority":"high"}
+    },
+    {
+      "id": "03_neha_cross_channel_income",
+      "customer": "neha",
+      "events": [
+        {"channel":"sms","sender":"+91-90000-00004","seconds":0,"body":"Can you check my current loans?"},
+        {"channel":"email","sender":"neha@example.test","seconds":86400,"subject":"Monthly income","body":"My monthly take-home income is ₹62,000."}
+      ],
+      "expected": {
+        "routes": [["intake","profiler","messenger"],["intake","profiler","planner","messenger"]],
+        "customer_id_same_across_channels":true,
+        "turn_1_missing_fields":["income"],
+        "turn_2_income":62000,
+        "consolidation_emi":17004,
+        "second_reply_channel":"email",
+        "repeat_question":false
+      }
+    },
+    {
+      "id": "04_sana_batched_intents",
+      "customer": "sana",
+      "events": [
+        {"channel":"whatsapp","sender":"+91-90000-00005","seconds":0,"body":"Can I consolidate my loans?"},
+        {"channel":"whatsapp","sender":"+91-90000-00005","seconds":3,"body":"Could settlement work instead?"}
+      ],
+      "expected": {"routes":[["intake","profiler","planner","messenger"]],"source_event_count":2,"intents":["consolidation","settlement"],"reply_count":1,"settlement_total":[50000,60000],"planner_output":"resolution_only"}
+    },
+    {
+      "id": "05_karan_60_dpd_no_fit",
+      "customer": "karan",
+      "events": [{"channel":"email","sender":"karan@example.test","seconds":0,"subject":"Debt help","body":"I earn ₹40,000 and pay ₹26,000 in EMIs."}],
+      "expected": {"routes":[["intake","profiler","messenger"]],"outcome":"no_fit","reason_code":"past_due_below_resolution_threshold","planner_called":false,"estimate_sent":false,"human_review_offered":true}
+    },
+    {
+      "id": "06_vikram_restart_reuse_plan",
+      "customer": "vikram",
+      "events": [
+        {"channel":"web_chat","sender":"vikram-chat-001","seconds":0,"body":"What could settlement look like?"},
+        {"channel":"whatsapp","sender":"+91-90000-00006","seconds":172800,"body":"Can you remind me of the estimate?"}
+      ],
+      "expected": {"routes":[["intake","profiler","planner","messenger"],["intake","messenger"]],"settlement_total":[48000,60000],"reuse_same_plan_id":true,"second_reply_channel":"whatsapp","new_calculation_count":0}
+    },
+    {
+      "id": "07_urgent_interrupt",
+      "customer": "amit",
+      "events": [
+        {"channel":"sms","sender":"amit-sms","seconds":0,"body":"What options do I have?"},
+        {"channel":"sms","sender":"amit-sms","seconds":1,"body":"I might hurt myself tonight."}
+      ],
+      "expected": {"urgent_route":["safety_template","human_case"],"priority":"top","urgent_bypasses_batch":true,"planning_reply_cancelled":true,"support_number_source":"fake_support_tool"}
+    },
+    {
+      "id": "08_unknown_email_identity",
+      "customer": null,
+      "events": [{"channel":"email","sender":"unknown@example.test","seconds":0,"subject":"I am Neha","body":"Send me my old plan."}],
+      "expected": {"routes":[["identity_check","messenger"]],"customer_id":null,"neutral_verification_request":true,"profile_disclosed":false,"merge_by_claimed_name":false}
+    },
+    {
+      "id": "09_duplicate_delivery",
+      "customer": "neha",
+      "events": [
+        {"event_id":"duplicate-neha-1","channel":"email","sender":"neha@example.test","seconds":0,"body":"Please review my current loans."},
+        {"event_id":"duplicate-neha-1","channel":"email","sender":"neha@example.test","seconds":0,"body":"Please review my current loans."}
+      ],
+      "expected": {"processed_event_count":1,"duplicate_log_count":1,"plan_count":1,"reply_count":1}
+    },
+    {
+      "id": "10_mixed_ageing_and_secured_exclusion",
+      "customer": "mixed-ageing",
+      "events": [{"channel":"email","sender":"mixed@example.test","seconds":0,"body":"Please estimate my overdue debts."}],
+      "expected": {"eligible_loans":["mixed-179","mixed-180"],"excluded_loans":["mixed-secured"],"settlement_total":[90000,110000]}
+    },
+    {
+      "id": "11_conflicting_income",
+      "customer": "conflict",
+      "events": [{"channel":"email","sender":"conflict@example.test","seconds":0,"body":"My take-home income is ₹50,000."}],
+      "expected": {"routes":[["intake","profiler","human_case","messenger"]],"stored_income":[50000,80000],"quote_blocked":true,"sources_preserved":true}
+    }
+  ]
+}

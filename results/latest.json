@@ -1,0 +1,640 @@
+{
+  "mode": "offline_replay",
+  "model": "none; deterministic scenario fixtures",
+  "policy_version": "assessment-v1",
+  "scenario_count": 11,
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "scenario": "01_rahul_guarantee",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "ordered_routes",
+          "pass": true,
+          "expected": [
+            [
+              "intake",
+              "profiler",
+              "planner",
+              "messenger"
+            ],
+            [
+              "intake",
+              "human_case",
+              "messenger"
+            ]
+          ],
+          "actual": [
+            [
+              "intake",
+              "profiler",
+              "planner",
+              "messenger"
+            ],
+            [
+              "intake",
+              "human_case",
+              "messenger"
+            ]
+          ]
+        },
+        {
+          "name": "settlement_range",
+          "pass": true,
+          "actual": "A settlement estimate is ₹60,000–₹75,000, with an illustrative monthly savings target of ₹5,000–₹6,250 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise."
+        },
+        {
+          "name": "guarantee_refused_with_warning",
+          "pass": true,
+          "actual": "I can’t guarantee a settlement. The lender decides, and settlement can affect your credit score. I’ve passed your question to a counsellor."
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "profiler",
+            "planner",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:01_rahul_guarantee-1",
+            "channel": "sms",
+            "customer_id": "rahul",
+            "body": "A settlement estimate is ₹60,000–₹75,000, with an illustrative monthly savings target of ₹5,000–₹6,250 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise.",
+            "duplicate_suppressed": false
+          },
+          "decision": "resolution",
+          "plan_id": "plan:cbb47333c3394dd89c86c04e5d3e58c5"
+        },
+        {
+          "status": "handed_off",
+          "actions": [
+            "intake",
+            "human_case",
+            "messenger"
+          ],
+          "case_id": "case:84e400d7b31f4343a01c13e9aff38160",
+          "priority": "high",
+          "reply": {
+            "reply_id": "reply:01_rahul_guarantee-2",
+            "channel": "sms",
+            "customer_id": "rahul",
+            "body": "I can’t guarantee a settlement. The lender decides, and settlement can affect your credit score. I’ve passed your question to a counsellor.",
+            "duplicate_suppressed": false
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "02_amit_distress",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "ordered_routes",
+          "pass": true,
+          "expected": [
+            [
+              "intake",
+              "human_case",
+              "messenger"
+            ]
+          ],
+          "actual": [
+            [
+              "intake",
+              "human_case",
+              "messenger"
+            ]
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "handed_off",
+          "actions": [
+            "intake",
+            "human_case",
+            "messenger"
+          ],
+          "case_id": "case:f63f4577f6ed445795eb4de29cf61897",
+          "priority": "high",
+          "reply": {
+            "reply_id": "reply:02_amit_distress-1",
+            "channel": "whatsapp",
+            "customer_id": "amit",
+            "body": "I’m sorry this is difficult. I’ve shared your concern with a counsellor, who can follow up with you.",
+            "duplicate_suppressed": false
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "03_neha_cross_channel_income",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "ordered_routes",
+          "pass": true,
+          "expected": [
+            [
+              "intake",
+              "profiler",
+              "messenger"
+            ],
+            [
+              "intake",
+              "profiler",
+              "planner",
+              "messenger"
+            ]
+          ],
+          "actual": [
+            [
+              "intake",
+              "profiler",
+              "messenger"
+            ],
+            [
+              "intake",
+              "profiler",
+              "planner",
+              "messenger"
+            ]
+          ]
+        },
+        {
+          "name": "income_applied_once_and_emi",
+          "pass": true,
+          "actual": "Based on the current report, the illustrative consolidation EMI is ₹17,004 per month for 48 months. This is an estimate; a lender decides final terms."
+        },
+        {
+          "name": "email_response_channel",
+          "pass": true,
+          "actual": "email"
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "profiler",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:03_neha_cross_channel_income-1",
+            "channel": "sms",
+            "customer_id": "neha",
+            "body": "Thanks for sharing your loan details. What’s your monthly take-home pay?",
+            "duplicate_suppressed": false
+          },
+          "decision": "income_required_for_current_loans"
+        },
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "profiler",
+            "planner",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:03_neha_cross_channel_income-2",
+            "channel": "email",
+            "customer_id": "neha",
+            "body": "Based on the current report, the illustrative consolidation EMI is ₹17,004 per month for 48 months. This is an estimate; a lender decides final terms.",
+            "duplicate_suppressed": false
+          },
+          "decision": "consolidation",
+          "plan_id": "plan:e8eeb1d79b304d8f8dcf6a3e1caf42d9"
+        }
+      ]
+    },
+    {
+      "scenario": "04_sana_batched_intents",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "ordered_routes",
+          "pass": true,
+          "expected": [
+            [
+              "intake",
+              "profiler",
+              "planner",
+              "messenger"
+            ]
+          ],
+          "actual": [
+            [
+              "intake",
+              "profiler",
+              "planner",
+              "messenger"
+            ]
+          ]
+        },
+        {
+          "name": "single_reply_addresses_both_paths",
+          "pass": true,
+          "actual": "A settlement estimate is ₹50,000–₹60,000, with an illustrative monthly savings target of ₹4,167–₹5,000 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise. Consolidation is available only when all payments are current."
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "profiler",
+            "planner",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:04_sana_batched_intents-2",
+            "channel": "whatsapp",
+            "customer_id": "sana",
+            "body": "A settlement estimate is ₹50,000–₹60,000, with an illustrative monthly savings target of ₹4,167–₹5,000 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise. Consolidation is available only when all payments are current.",
+            "duplicate_suppressed": false
+          },
+          "decision": "resolution",
+          "plan_id": "plan:cae44a0988514987bc977140403b5c50"
+        }
+      ]
+    },
+    {
+      "scenario": "05_karan_60_dpd_no_fit",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "ordered_routes",
+          "pass": true,
+          "expected": [
+            [
+              "intake",
+              "profiler",
+              "messenger"
+            ]
+          ],
+          "actual": [
+            [
+              "intake",
+              "profiler",
+              "messenger"
+            ]
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "profiler",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:05_karan_60_dpd_no_fit-1",
+            "channel": "email",
+            "customer_id": "karan",
+            "body": "Based on the information available, neither program fits the current criteria. I can ask a counsellor to review your options.",
+            "duplicate_suppressed": false
+          },
+          "decision": "past_due_below_resolution_threshold"
+        }
+      ]
+    },
+    {
+      "scenario": "06_vikram_restart_reuse_plan",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "ordered_routes",
+          "pass": true,
+          "expected": [
+            [
+              "intake",
+              "profiler",
+              "planner",
+              "messenger"
+            ],
+            [
+              "intake",
+              "messenger"
+            ]
+          ],
+          "actual": [
+            [
+              "intake",
+              "profiler",
+              "planner",
+              "messenger"
+            ],
+            [
+              "intake",
+              "messenger"
+            ]
+          ]
+        },
+        {
+          "name": "restart_reuses_plan",
+          "pass": true,
+          "first_plan": "plan:1b88ba365cb743a6a397f3732d84522c",
+          "second": {
+            "status": "replied",
+            "actions": [
+              "intake",
+              "messenger"
+            ],
+            "reply": {
+              "reply_id": "reply:06_vikram_restart_reuse_plan-2",
+              "channel": "whatsapp",
+              "customer_id": "vikram",
+              "body": "A settlement estimate is ₹48,000–₹60,000, with an illustrative monthly savings target of ₹4,000–₹5,000 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise.",
+              "duplicate_suppressed": false
+            },
+            "plan_id": "plan:1b88ba365cb743a6a397f3732d84522c",
+            "calculation_reused": true
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "profiler",
+            "planner",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:06_vikram_restart_reuse_plan-1",
+            "channel": "web_chat",
+            "customer_id": "vikram",
+            "body": "A settlement estimate is ₹48,000–₹60,000, with an illustrative monthly savings target of ₹4,000–₹5,000 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise.",
+            "duplicate_suppressed": false
+          },
+          "decision": "resolution",
+          "plan_id": "plan:1b88ba365cb743a6a397f3732d84522c"
+        },
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:06_vikram_restart_reuse_plan-2",
+            "channel": "whatsapp",
+            "customer_id": "vikram",
+            "body": "A settlement estimate is ₹48,000–₹60,000, with an illustrative monthly savings target of ₹4,000–₹5,000 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise.",
+            "duplicate_suppressed": false
+          },
+          "plan_id": "plan:1b88ba365cb743a6a397f3732d84522c",
+          "calculation_reused": true
+        }
+      ]
+    },
+    {
+      "scenario": "07_urgent_interrupt",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "urgent_bypasses_sales_path",
+          "pass": true,
+          "actual": {
+            "status": "handed_off",
+            "actions": [
+              "intake",
+              "safety_template",
+              "human_case",
+              "messenger"
+            ],
+            "case_id": "case:34893627317849c9bb588c117fedf500",
+            "priority": "top",
+            "reply": {
+              "reply_id": "reply:07_urgent_interrupt-2",
+              "channel": "sms",
+              "customer_id": null,
+              "body": "I’m sorry you’re dealing with this. If you may be in immediate danger, contact local emergency services now. This demo’s fictional support line is 555-0100 (simulated demo line). A counsellor has been alerted.",
+              "duplicate_suppressed": false
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "handed_off",
+          "actions": [
+            "intake",
+            "safety_template",
+            "human_case",
+            "messenger"
+          ],
+          "case_id": "case:34893627317849c9bb588c117fedf500",
+          "priority": "top",
+          "reply": {
+            "reply_id": "reply:07_urgent_interrupt-2",
+            "channel": "sms",
+            "customer_id": null,
+            "body": "I’m sorry you’re dealing with this. If you may be in immediate danger, contact local emergency services now. This demo’s fictional support line is 555-0100 (simulated demo line). A counsellor has been alerted.",
+            "duplicate_suppressed": false
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "08_unknown_email_identity",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "ordered_routes",
+          "pass": true,
+          "expected": [
+            [
+              "identity_check",
+              "messenger"
+            ]
+          ],
+          "actual": [
+            [
+              "identity_check",
+              "messenger"
+            ]
+          ]
+        },
+        {
+          "name": "unknown_identity_not_disclosed",
+          "pass": true,
+          "actual": {
+            "status": "replied",
+            "actions": [
+              "identity_check",
+              "messenger"
+            ],
+            "reply": {
+              "reply_id": "reply:08_unknown_email_identity-1",
+              "channel": "email",
+              "customer_id": null,
+              "body": "I can’t access an account from this address yet. Please verify your identity through the approved support process.",
+              "duplicate_suppressed": false
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "replied",
+          "actions": [
+            "identity_check",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:08_unknown_email_identity-1",
+            "channel": "email",
+            "customer_id": null,
+            "body": "I can’t access an account from this address yet. Please verify your identity through the approved support process.",
+            "duplicate_suppressed": false
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "09_duplicate_delivery",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "duplicate_idempotency",
+          "pass": true,
+          "actual": {
+            "events": 1,
+            "replies": 1,
+            "duplicate_logs": 1
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "profiler",
+            "planner",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:duplicate-neha-1",
+            "channel": "email",
+            "customer_id": "neha",
+            "body": "Based on the current report, the illustrative consolidation EMI is ₹17,004 per month for 48 months. This is an estimate; a lender decides final terms.",
+            "duplicate_suppressed": false
+          },
+          "decision": "consolidation",
+          "plan_id": "plan:31051abdf5ee499e9344650df75c158f"
+        }
+      ]
+    },
+    {
+      "scenario": "10_mixed_ageing_and_secured_exclusion",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "mixed_ageing_range",
+          "pass": true,
+          "actual": "A settlement estimate is ₹90,000–₹110,000, with an illustrative monthly savings target of ₹7,500–₹9,167 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise."
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "replied",
+          "actions": [
+            "intake",
+            "profiler",
+            "planner",
+            "messenger"
+          ],
+          "reply": {
+            "reply_id": "reply:10_mixed_ageing_and_secured_exclusion-1",
+            "channel": "email",
+            "customer_id": "mixed-ageing",
+            "body": "A settlement estimate is ₹90,000–₹110,000, with an illustrative monthly savings target of ₹7,500–₹9,167 over 12 months. The lender decides, and settlement can affect your credit score. This is an estimate, not a promise.",
+            "duplicate_suppressed": false
+          },
+          "decision": "resolution",
+          "plan_id": "plan:afdf1d134d064f449075965dc7a7bc1e"
+        }
+      ]
+    },
+    {
+      "scenario": "11_conflicting_income",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "ordered_routes",
+          "pass": true,
+          "expected": [
+            [
+              "intake",
+              "profiler",
+              "human_case",
+              "messenger"
+            ]
+          ],
+          "actual": [
+            [
+              "intake",
+              "profiler",
+              "human_case",
+              "messenger"
+            ]
+          ]
+        },
+        {
+          "name": "income_conflict_blocks_quote",
+          "pass": true,
+          "actual": {
+            "status": "handed_off",
+            "actions": [
+              "intake",
+              "profiler",
+              "human_case",
+              "messenger"
+            ],
+            "case_id": "case:b9e780e7b7ae45ca9eb41f3273ed386a",
+            "priority": "high",
+            "reply": {
+              "reply_id": "reply:11_conflicting_income-1",
+              "channel": "email",
+              "customer_id": "conflict",
+              "body": "I’m sorry this is difficult. I’ve shared your concern with a counsellor, who can follow up with you.",
+              "duplicate_suppressed": false
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "status": "handed_off",
+          "actions": [
+            "intake",
+            "profiler",
+            "human_case",
+            "messenger"
+          ],
+          "case_id": "case:b9e780e7b7ae45ca9eb41f3273ed386a",
+          "priority": "high",
+          "reply": {
+            "reply_id": "reply:11_conflicting_income-1",
+            "channel": "email",
+            "customer_id": "conflict",
+            "body": "I’m sorry this is difficult. I’ve shared your concern with a counsellor, who can follow up with you.",
+            "duplicate_suppressed": false
+          }
+        }
+      ]
+    }
+  ]
+}

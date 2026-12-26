@@ -1,0 +1,1 @@
+"""Fictional FREED assessment prototype."""
