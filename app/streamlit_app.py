@@ -231,7 +231,11 @@ def render_evaluations(scenarios: list[dict[str, object]]) -> None:
 
 
 def main() -> None:
-    default_mode = "offline_replay" if os.getenv("AGENT_MODE") == "offline_replay" else "live"
+    try:
+        configured_mode = st.secrets.get("AGENT_MODE", os.getenv("AGENT_MODE", "live"))
+    except Exception:
+        configured_mode = os.getenv("AGENT_MODE", "live")
+    default_mode = "offline_replay" if configured_mode == "offline_replay" else "live"
     with st.sidebar:
         st.title("Agent Playground")
         mode = st.selectbox("Agent mode", ["live", "offline_replay"], index=0 if default_mode == "live" else 1,

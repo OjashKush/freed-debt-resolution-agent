@@ -93,3 +93,7 @@ make dashboard
 ```
 
 CLI turns use live mode by default and support `--mode offline_replay` for an explicit fixture replay. `make evaluate` always runs labelled offline replay.
+
+### Deploy on Streamlit Community Cloud
+
+The project is ready to deploy from `OjashKush/freed-debt-resolution-agent`, branch `master`, entrypoint `dashboard.py`. In Streamlit Community Cloud, create an app from that GitHub repository and paste `AGENT_MODE = "offline_replay"` into its **Advanced settings → Secrets** before deploying. The app will start in explicitly labelled offline replay mode and will not need an OpenAI key. Since the source repository is private, Community Cloud keeps the app private by default; grant viewers access in app sharing settings if needed. The demo uses local SQLite storage, so treat its customer memory as ephemeral on hosted restarts.
